@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Receipt - City Hospital</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; max-width: 600px; margin: auto; }
+        .header { text-align: center; border-bottom: 3px solid #007bff; padding-bottom: 20px; margin-bottom: 30px; }
+        .hospital-name { font-size: 28px; font-weight: bold; color: #007bff; margin: 0; }
+        .hospital-address { font-size: 14px; color: #666; margin: 5px 0 0 0; }
+        .receipt-box { background: #f8f9fa; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #28a745; }
+        .token-no { font-size: 36px; font-weight: bold; color: #dc3545; text-align: center; margin: 20px 0; letter-spacing: 3px; }
+        .patient-details, .fee-details { font-size: 16px; }
+        .patient-details p, .fee-details p { margin: 8px 0; }
+        .label { font-weight: bold; color: #333; display: inline-block; min-width: 120px; }
+        .amount { font-size: 24px; font-weight: bold; color: #28a745; }
+        .approval { font-size: 18px; color: #007bff; font-weight: bold; margin-top: 20px; text-align: center; }
+        @media print { body { margin: 0; } .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="hospital-name">CITY HOSPITAL</h1>
+        <p class="hospital-address">123 Medical Street, City Center, YourCity 123456<br>Phone: 0123-4567890</p>
+    </div>
+
+    <div class="receipt-box">
+        <h3 style="text-align: center; margin-bottom: 20px; color: #333;">CONSULTATION RECEIPT</h3>
+        
+        <div class="token-no">
+            TOKEN NO: T{{ token_number }}
+        </div>
+
+        <div class="patient-details">
+            <p><span class="label">Patient Name:</span> {{ patient_name }}</p>
+            <p><span class="label">Patient ID:</span> #{{ patient_id }}</p>
+            <p><span class="label">Mobile:</span> {{ mobile }}</p>
+            <p><span class="label">Date:</span> {{ bill_date }}</p>
+        </div>
+
+        <div class="fee-details">
+            <p><span class="label">Consultation Fee:</span> <span class="amount">₹{{ "%.0f"|format(fee) }}</span></p>
+            <p style="font-size: 20px; font-weight: bold; text-align: right; margin-top: 15px;">
+                TOTAL: ₹{{ "%.0f"|format(fee) }}
+            </p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <p><span class="label">Doctor:</span> {{ doctor_name }}</p>
+        </div>
+    </div>
+
+    <div class="approval">
+        ✓ APPROVED FOR CONSULTATION
+    </div>
+
+    <div class="no-print" style="text-align: center; margin-top: 30px;">
+        <button onclick="window.print()" style="background: #007bff; color: white; border: none; padding: 12px 30px; font-size: 16px; border-radius: 5px; cursor: pointer;">
+            🖨️ Print Receipt
+        </button>
+        <br><br>
+        <a href="{{ url_for('dashboard') }}" style="color: #007bff; text-decoration: none;">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        // Auto print option
+        if (performance.navigation.type == 1) {
+            setTimeout(() => window.print(), 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-5 text-white text-center">
+    <i class="fas fa-tachometer-alt me-3"></i>
+    Dashboard - {{ current_date }}
+</h1>
+
+<div class="stats row mb-5 g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-box text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h3 class="fw-bold">{{ daily_patients }}</h3>
+            <p class="mb-0"><i class="fas fa-users me-2"></i>Today's Billed Patients</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-box text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <h3 class="fw-bold">₹{{ "%.0f"|format(daily_revenue) }}</h3>
+            <p class="mb-0"><i class="fas fa-rupee-sign me-2"></i>Today's Revenue</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-box text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <h3 class="fw-bold">{{ total_patients }}</h3>
+            <p class="mb-0"><i class="fas fa-database me-2"></i>Total Patients</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card p-4 text-center h-100 border-0 shadow-lg">
+            <i class="fas fa-rocket fa-2x text-primary mb-3"></i>
+            <h5 class="fw-bold">Quick Actions</h5>
+            <div class="d-grid gap-2 mt-3">
+                <a href="{{ url_for('register_patient') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus me-2"></i>New Patient
+                </a>
+                <a href="{{ url_for('search_patient') }}" class="btn btn-success btn-lg">
+                    <i class="fas fa-search me-2"></i>Search Patients
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--- Recent Billed Patients -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0 h-100">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0 fw-bold">
+                    <i class="fas fa-receipt me-2"></i>Recent Bills
+                </h4>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_patients %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Name</th>
+                                <th>Mobile</th>
+                                <th>Token</th>
+                                <th>Doctor</th>
+                                <th class="text-end">Fee</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in recent_patients %}
+                            <tr>
+                                <td><strong>{{ patient[0] }}</strong></td>
+                                <td>{{ patient[1] }}</td>
+                                <td><span class="badge bg-success fs-6 px-3 py-2">T{{ patient[2] }}</span></td>
+                                <td>{{ patient[3] }}</td>
+                                <td class="text-end fw-bold text-success">₹{{ "%.0f"|format(patient[4]) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-receipt-slash fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No bills generated yet</h5>
+                    <a href="{{ url_for('search_patient') }}" class="btn btn-outline-primary">Create First Bill</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-lg border-0 h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0 fw-bold">
+                    <i class="fas fa-users me-2"></i>Recent Registered
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for patient in recent_registered or [] %}
+                    <a href="{{ url_for('billing', patient_id=patient[0]) }}" class="list-group-item list-group-item-action border-0 px-0 py-3">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1 fw-bold">{{ patient[1] }}</h6>
+                            <small>ID: {{ patient[0] }}</small>
+                        </div>
+                        <p class="mb-1 text-muted">{{ patient[2] }}</p>
+                        <small class="text-success fw-bold">Bill Now →</small>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-user-plus fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">No recent registrations</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-box {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+</style>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-success text-white text-center py-4">
+                <i class="fas fa-user-plus fa-3x mb-3"></i>
+                <h2 class="mb-0 fw-bold">Register New Patient</h2>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="patient_name" class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-lg" id="patient_name" name="patient_name" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="mobile" class="form-label fw-bold">Mobile <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control form-control-lg" id="mobile" name="mobile" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="age" class="form-label fw-bold">Age</label>
+                            <input type="number" class="form-control form-control-lg" id="age" name="age" min="0" max="120">
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="gender" class="form-label fw-bold">Gender</label>
+                            <select class="form-select form-control-lg" id="gender" name="gender">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="address" class="form-label fw-bold">Address</label>
+                        <textarea class="form-control form-control-lg" id="address" name="address" rows="3" placeholder="Complete address"></textarea>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg fw-bold py-3">
+                            <i class="fas fa-save me-2"></i>Register Patient
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            ← Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
